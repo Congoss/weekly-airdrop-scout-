@@ -1,4 +1,4 @@
 interface:
   display_name: "Weekly Airdrop Scout"
-  short_description: "Find and rank promising crypto airdrops and reward campaigns."
-  default_prompt: "Use this skill to scan crypto airdrop sources, filter obvious scams, rank opportunities by legitimacy and reward potential, and return a concise top-opportunities report."
+  short_description: "Find and rank new crypto airdrops and reward campaigns, with NEAR prioritization."
+  default_prompt: "Use this skill to discover active and new crypto airdrops from public sources, filter scams, prioritize NEAR ecosystem opportunities, and return a concise ranked report."

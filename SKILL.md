@@ -1,35 +1,62 @@
 ---
 name: weekly-airdrop-scout
-description: Discover, filter, and rank cryptocurrency airdrops and reward campaigns, especially within the NEAR ecosystem. Use when asked to find current crypto airdrops, compare opportunities by legitimacy or reward potential, filter scams, or return a structured top-opportunities report.
+description: Discover, filter, and rank cryptocurrency airdrops and reward campaigns, with emphasis on the NEAR ecosystem. Use when asked to find active or new crypto airdrops, detect fresh campaigns, filter scams, compare opportunities, or return a structured top-opportunities report.
 ---
 
 # Weekly Airdrop Scout
 
 ## Use
 
-Use this skill to automate discovery and evaluation of crypto reward opportunities, with emphasis on the NEAR ecosystem.
+Use this skill to automate discovery of new and active crypto reward opportunities, then rank them by legitimacy, accessibility, and expected value.
 
-## Workflow
+## Discovery Flow
 
-1. Gather active campaigns from available sources.
-2. Filter suspicious projects and low-quality opportunities.
-3. Rank remaining opportunities by legitimacy, accessibility, and potential value.
-4. Prioritize NEAR ecosystem campaigns when they are competitive.
-5. Return the top opportunities in a structured, actionable report.
+1. Scan public sources in order: DefiLlama, Airdrops.io, official project pages, GitHub repos, and official social channels.
+2. Treat a campaign as new when the announcement is recent, the social mentions are recent, or the project repo has been updated recently.
+3. Treat a campaign as active only when the listing is still live, the deadline has not passed, and the campaign page is reachable.
+4. Remove duplicates by normalizing project name, category, and official URL.
+5. Reject obvious scams and low-quality campaigns.
+6. Rank the remaining results and return the top opportunities.
+
+## Validation Rules
+
+- Reject anonymous teams for high-value campaigns.
+- Reject upfront payment, private-key requests, or "click to claim" style traps.
+- Prefer projects with public docs, verified contracts, and active GitHub/social signals.
+- Filter expired campaigns and weak false positives.
+- Prefer live public data first; use a curated fallback list only when sources fail.
+
+## NEAR Prioritization
+
+Prioritize NEAR ecosystem campaigns when they are competitive.
+
+Use bonus scoring for:
+
+- HOT Protocol
+- Rhea Finance
+- Near AI
+- Sender Wallet
+- Ref Finance
+- Burrow
+- Meta Pool
+- Veax
+- Bitte Protocol
+- Near Intents
 
 ## Output
 
-Return:
+Return a markdown report with:
 
-## Top 5 Airdrop Opportunities
+- project name
+- category
+- description
+- required tasks
+- difficulty
+- reward potential
+- legitimacy score
+- final score
+- source URL
+- deadline
+- reason for ranking
 
-### 1. Project Name
-- **Category**: DeFi, NFT, Layer 2, Infrastructure, Gaming, or other
-- **Description**: 1-2 sentences
-- **Required Tasks**: Main actions only
-- **Difficulty**: Easy, Medium, or Hard
-- **Potential Reward**: Low, Medium, or High
-
-## Notes
-
-Prefer live data when available. If sources fail, fall back to a curated shortlist and state that the result is based on fallback data.
+If live data is unavailable, say that the result is based on the curated fallback list.
